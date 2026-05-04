@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+const backandUrl = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const ResetPasswordPage = () => {
   const { token } = useParams();
@@ -14,7 +15,7 @@ const ResetPasswordPage = () => {
     try {
       setLoading(true);
       const res = await fetch(
-        `http://localhost:5000/api/auth/reset-password/${token}`,
+        `${backandUrl}/auth/reset-password/${token}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

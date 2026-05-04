@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import EventCard from "../components/EventCard";
+const backandUrl = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const EventsPage = () => {
   const [events, setEvents] = useState([]);
@@ -8,7 +9,7 @@ const EventsPage = () => {
   useEffect(() => {
     const fetchEvents = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/events");
+        const res = await fetch(`${backandUrl}/events`);
         const data = await res.json();
         if (res.ok) setEvents(data.events || []);
         else alert(data.message || "Failed to load events");

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+const backandUrl = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const ProfilePage = () => {
   const [user, setUser] = useState(null);
@@ -29,7 +30,7 @@ const ProfilePage = () => {
     }
 
     try {
-      const res = await fetch("http://localhost:5000/api/auth/profile", {
+      const res = await fetch(`${backandUrl}/auth/profile`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -53,7 +54,7 @@ const ProfilePage = () => {
     if (!token) return;
 
     try {
-      const res = await fetch("http://localhost:5000/api/tickets/my", {
+      const res = await fetch(`${backandUrl}/tickets/my`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();

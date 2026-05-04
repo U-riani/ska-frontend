@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+const backandUrl = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const LoginPage = () => {
   const [formData, setFormData] = useState({ email: "", password: "" });
@@ -12,7 +13,7 @@ const LoginPage = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      const res = await fetch("https://ska-backend.vercel.app/api/auth/login", {
+      const res = await fetch(`${backandUrl}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include", // for cookies

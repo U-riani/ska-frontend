@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+const backandUrl = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const RegistrationPage = () => {
   const [formData, setFormData] = useState({
@@ -52,7 +53,7 @@ const RegistrationPage = () => {
       form.append("instagramUrl", formData.instagramUrl || "");
       if (formData.file) form.append("file", formData.file);
 
-      const response = await fetch("http://localhost:5000/api/users", {
+      const response = await fetch(`${backandUrl}/users`, {
         method: "POST",
         body: form,
       });

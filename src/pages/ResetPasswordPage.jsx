@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+const backandUrl = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const ForgotPasswordPage = () => {
   const [email, setEmail] = useState("");
@@ -10,7 +11,7 @@ const ForgotPasswordPage = () => {
     setMessage("");
     try {
       setLoading(true);
-      const res = await fetch("http://localhost:5000/api/auth/forgot-password", {
+      const res = await fetch(`${backandUrl}/auth/forgot-password`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),

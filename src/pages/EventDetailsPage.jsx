@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+const backandUrl = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const EventDetailsPage = ({ user }) => {
   const { id } = useParams();
@@ -11,7 +12,7 @@ const EventDetailsPage = ({ user }) => {
   useEffect(() => {
     const fetchEvent = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/api/events/${id}`);
+        const res = await fetch(`${backandUrl}/events/${id}`);
         const data = await res.json();
         if (res.ok) setEvent(data.event);
         else alert(data.message || "Event not found");
@@ -34,7 +35,7 @@ const EventDetailsPage = ({ user }) => {
 
     try {
       setBuying(true);
-      const res = await fetch("http://localhost:5000/api/tickets/buy", {
+      const res = await fetch(`${backandUrl}/tickets/buy`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
